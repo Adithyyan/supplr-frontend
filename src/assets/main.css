@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-bg: #060b14;
+    --color-surface: #0a1628;
+    --color-surface-2: #0f2040;
+    --color-border: #1e3a6e;
+    --color-neon: #00d4ff;
+    --color-neon-dim: rgba(0, 212, 255, 0.15);
+    --color-text: #e2e8f0;
+    --color-muted: #64748b;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: 'DM Sans', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Syne', system-ui, sans-serif;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #060b14;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #1e3a6e;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #00d4ff;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-dark-800/60 backdrop-blur-xl border border-dark-600/50 rounded-2xl;
+  }
+
+  .neon-border {
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.1);
+  }
+
+  .neon-text {
+    @apply text-neon-blue;
+    text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+  }
+
+  .btn-primary {
+    @apply bg-brand-600 hover:bg-brand-500 text-white font-semibold px-6 py-3 rounded-xl
+           transition-all duration-200 inline-flex items-center gap-2
+           shadow-lg hover:shadow-neon active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply bg-dark-700 hover:bg-dark-600 text-white font-semibold px-6 py-3 rounded-xl
+           transition-all duration-200 inline-flex items-center gap-2 border border-dark-500
+           hover:border-brand-500 active:scale-95;
+  }
+
+  .btn-ghost {
+    @apply text-slate-300 hover:text-white font-medium px-4 py-2 rounded-lg
+           transition-all duration-200 hover:bg-dark-700;
+  }
+
+  .input-field {
+    @apply w-full bg-dark-800 border border-dark-600 focus:border-brand-500
+           text-white placeholder-slate-500 rounded-xl px-4 py-3
+           outline-none transition-all duration-200
+           focus:ring-2 focus:ring-brand-500/20;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400
+           hover:text-white hover:bg-dark-700 transition-all duration-200
+           cursor-pointer font-medium text-sm;
+  }
+
+  .sidebar-link.active {
+    @apply text-white bg-brand-600/20 border border-brand-500/30 text-brand-300;
+  }
+
+  .metric-card {
+    @apply glass-card p-5 hover:border-brand-500/30 transition-all duration-300
+           hover:shadow-card cursor-default;
+  }
+
+  .section-heading {
+    @apply font-display text-3xl md:text-4xl lg:text-5xl font-bold text-white;
+  }
+
+  .section-subheading {
+    @apply text-slate-400 text-lg md:text-xl leading-relaxed max-w-2xl;
+  }
+
+  .tag {
+    @apply text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider;
+  }
+
+  .tag-blue {
+    @apply tag bg-brand-600/20 text-brand-300 border border-brand-500/30;
+  }
+
+  .tag-cyan {
+    @apply tag bg-neon-cyan/10 text-neon-cyan border border-neon-cyan/30;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #00d4ff 0%, #2563eb 50%, #7c3aed 100%);
+  }
+
+  .bg-mesh {
+    background-image:
+      radial-gradient(circle at 20% 50%, rgba(37, 99, 235, 0.12) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(0, 212, 255, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 60% 80%, rgba(124, 58, 237, 0.08) 0%, transparent 50%);
+  }
+
+  .animate-delay-100 { animation-delay: 0.1s; }
+  .animate-delay-200 { animation-delay: 0.2s; }
+  .animate-delay-300 { animation-delay: 0.3s; }
+  .animate-delay-400 { animation-delay: 0.4s; }
+  .animate-delay-500 { animation-delay: 0.5s; }
+}
